@@ -1,0 +1,140 @@
+% Annoncement.tex
+% Copyright (c) Sergey Strukov. All rights reserved. This is a public document. You can freely distribute and use it, providing the authorship and the copyright note is unchanged.
+
+\input ../SSCommon.tex
+
+\begin{document}
+\selectlanguage{russian}
+
+\author{ Sergey Strukov } \title{Контрпримеры к гипотезе Якобиана} \maketitle{\SScopyright} \vskip 30pt
+
+\SStitle{Анонс}
+
+Некоторое время назад было сделано сообщение о том, что найдены контрпримеры к гипотезе Якобиана в размерности 3. Более точно, вот такое отображение
+
+\[
+\textbf{F}(x,y,z) =
+\begin{pmatrix}
+	(1+xy) ^3 z + y^2 (1+xy)(4+3xy) \\
+	3x(1+xy) ^2 +3xy^2(4+3xy) +y \\
+	-x ^3 z + 2x - 3x^2 y
+\end{pmatrix}
+\]
+
+имеет постоянный якобиан и необратимо. Данный контрпример был найден машинным способом и не сопровождался какой-либо теорией, объясняющей его происхождение. Судя по всему, пример был найден методом грубой силы. Пример валидный и может быть проверен вручную. Утверждение о необратимости также может быть доказано прямо: можно предъявить пару точек с одинаковым образом.
+
+Мне удалось построить нормальную математическую теорию, объясняющую происхождение данного примера и позволяющую строить множество других таких примеров. Изложение теории находится в стадии подготовки текста и будет опубликовано позже. Далее изложен рецепт построения некоторых контрпримеров, он, в частности, позволяет получить и представленный выше пример.
+
+Основное поле -- поле комплексных чисел.
+
+\VSpace
+
+\pagebreak
+
+\SStitle{Рецепт}
+
+\SSsect Шаг 1.
+
+Выберем натуральное число \( n \geqslant 3 \). Определим следующие два многочлена из \(  \xC[x,y]\):
+\[p_C = 1+x^{n-2} y\]
+\[p_D = x \]
+
+Заметим, что \( Z(p_C,p_D) = \varnothing \). Здесь \( Z \) обозначает множество общих нулей многочленов.
+
+Причины, почему всплывают именно эти многочлены, объяснены в Теории.
+
+\SSsect Шаг 2.
+
+Определим три многочлена:
+\[ f_1 = p_C^n \]
+\[ f_2 = p_C^{n-1} p_D \]
+\[ f_3 = p_D^{n} \]
+Далее, определим вектор:
+\[\textbf{ f} =
+\begin{pmatrix}
+	f_1 \\
+	f_2 \\
+	f_3
+\end{pmatrix}
+\]
+Заметим, что \( Z(f_1,f_2,f_3) = \varnothing \).
+
+\SSsect Шаг 3.
+
+Определим следующие три многочлена из \(  \xC[x,y]\):
+\[  a = x^{n-1} \]
+\[  b = 1 - (n-3) x^{n-2} y\]
+\[  c = p_C^{n-2}\]
+
+\SSsect Шаг 4.
+
+Находим три многочлена \( \varphi_1 , \varphi_2 , \varphi_3 \) из \(  \xC[x,y]\):
+\[   \varphi_1 f_1+ \varphi_2 f_2 + \varphi_3 f_3 = 1 \]
+
+Они существуют по теореме Гильберта о нулях. Далее, строим вектор \( \textbf{h} \):
+\[ \beta = \varphi_1 \frac{\partial f_1}{\partial y} + \varphi_2 \frac{\partial f_2}{\partial y} + \varphi_3 \frac{\partial f_3}{\partial y} \]
+\[ a c \textbf{h} = \beta \textbf{f} -  \frac{\partial \textbf{f}}{\partial y} \]
+
+Выбор \( \beta \) обусловлен тем, что элементы \( \textbf{h} \) должны быть многочленами.
+
+\SSsect Шаг 5.
+
+Находим ещё три многочлена \( v_1 , v_2 , v_3 \) из \(  \xC[x,y]\):
+\[ \textbf{v} =
+\begin{pmatrix}
+	v_1 \\
+	v_2 \\
+	v_3
+\end{pmatrix}
+\]
+\[
+\begin{vmatrix}
+	\textbf{f} & \textbf{h} & \textbf{v}
+\end{vmatrix} = 1
+\]
+
+Они обязательно существуют, но это уже нетривиальный факт!
+
+\SSsect Шаг 6.
+
+И, наконец, строим вектор \( \textbf{g} \):
+\[ J = n(n-1) \]
+\[ \gamma = - J p_C^{n-1}p_D \]
+\[ \beta = \frac{p_C^{n-2}-1}{p_D^{n-2}} + J p_C^{n-2} p_D ( p_C v_2 - p_D v_1 ) \]
+\[  \textbf{g} = \beta \textbf{h} + \gamma \textbf{v} ( +  \alpha \textbf{f} + const )
+\]
+
+\( \textbf{g} \) определяется неоднозначно: к нему можно прибавлять кратные \( \textbf{f} \) и константы.
+
+\SSsect Шаг 7.
+
+Собираем теперь \(  \textbf{F}(x,y,z) \):
+\[ \textbf{F}(x,y,z) = \textbf{f}(x,y)z + \textbf{g}(x,y) :  \xC^3 \rightarrow \xC^3 \]
+
+Якобиан \( \textbf{F}  \) равен \(  J \) и \( \textbf{F}  \) не инъективно. Тот факт, что \( \textbf{F}  \) не инъективно, доказывается из геометрических соображений в Теории. Он следует из линейной независимости \( f_1 , f_2 , f_3 \) над \( \xC \).
+
+\VSpace
+
+\SStitle{Малые случаи}
+
+Для \(  n=3 \) получается пример, отличающийся от найденного машиной на простое линейное преобразование.
+\[
+\textbf{f} = \begin{pmatrix}\left(x y + 1\right)^{3}\\x \left(x y + 1\right)^{2}\\x^{3}\end{pmatrix}
+\textbf{g} = \begin{pmatrix}y^{2} \left(9 x^{2} y^{2} + 21 x y + 12\right)\\y \left(9 x^{2} y^{2} + 12 x y + 1\right)\\3 x \left(3 x y - 2\right)\end{pmatrix}
+\]
+
+Для \( n=4 \)
+\[
+\textbf{f} = \begin{pmatrix}\left(x^{2} y + 1\right)^{4}\\x \left(x^{2} y + 1\right)^{3}\\x^{4}\end{pmatrix}
+\textbf{g} = \begin{pmatrix}4 x y^{2} \left(5 x^{6} y^{3} + 17 x^{4} y^{2} + 20 x^{2} y + 8\right)\\y \left(20 x^{6} y^{3} + 48 x^{4} y^{2} + 33 x^{2} y + 2\right)\\20 x^{3} y - 12 x\end{pmatrix}
+\]
+
+
+\VSpace
+
+\SStitle{Проверка}
+
+Поверка рецепта может быть сделана с помощью библиотеки sympy на питоне.
+Код представлен на моей странице на github https://github.com/SergeyStrukov/ModernMath/tree/main/tex/JacobianAnnouncement .
+
+\end{document}
